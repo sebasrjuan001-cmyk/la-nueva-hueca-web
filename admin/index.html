@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - La Nueva Hueca</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <!-- Verificación de Login en linea para evitar flash -->
+    <script>
+        if (!localStorage.getItem('token')) window.location.href = 'login.html';
+    </script>
+
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="brand">LH Admin</div>
+            <nav>
+                <button data-tab="dashboard" class="active">Dashboard</button>
+                <button data-tab="content">Contenido Global</button>
+                <button data-tab="products">Productos</button>
+                <button id="logoutBtn" class="logout">Cerrar Sesión</button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <h1>Bienvenido</h1>
+                <p>Selecciona un módulo a la izquierda para comenzar.</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Productos Activos</h3>
+                        <p id="stat-products">Cargando...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Content Tab (Expanded) -->
+            <section id="content" class="tab-content">
+                <h1>Gestión de Contenido Global</h1>
+                <form id="globalContentForm">
+                    <div class="content-grid">
+
+                        <!-- Columna 1 -->
+                        <div class="form-column">
+                            <div class="form-section">
+                                <h2>Hero (Principal)</h2>
+                                <label>Título: <input type="text" name="hero.title" id="hero.title"></label>
+                                <label>Subtítulo: <input type="text" name="hero.subtitle" id="hero.subtitle"></label>
+                                <label>Badge: <input type="text" name="hero.badge" id="hero.badge"></label>
+                                <label>Imagen Banner:
+                                    <input type="file" class="global-img-input" data-target="hero.bannerImage">
+                                    <input type="hidden" name="hero.bannerImage" id="hero.bannerImage">
+                                    <small class="preview-text" id="preview-hero.bannerImage"></small>
+                                </label>
+                            </div>
+
+                            <div class="form-section">
+                                <h2>Esencia</h2>
+                                <label>Título: <input type="text" name="esencia.title" id="esencia.title"></label>
+                                <label>Cita: <textarea name="esencia.quote" id="esencia.quote"></textarea></label>
+                                <label>Descripción: <textarea name="esencia.description"
+                                        id="esencia.description"></textarea></label>
+
+                                <label>Imagen 1:
+                                    <input type="file" class="global-img-input" data-target="esencia.image1">
+                                    <input type="hidden" name="esencia.image1" id="esencia.image1">
+                                    <small class="preview-text" id="preview-esencia.image1"></small>
+                                </label>
+
+                                <label>Imagen 2:
+                                    <input type="file" class="global-img-input" data-target="esencia.image2">
+                                    <input type="hidden" name="esencia.image2" id="esencia.image2">
+                                    <small class="preview-text" id="preview-esencia.image2"></small>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Columna 2 -->
+                        <div class="form-column">
+                            <div class="form-section">
+                                <h2>Contacto & Info</h2>
+                                <label>WhatsApp: <input type="text" name="contact.whatsapp"
+                                        id="contact.whatsapp"></label>
+                                <label>Teléfono: <input type="text" name="contact.phone" id="contact.phone"></label>
+                                <label>Dirección: <textarea name="contact.address"
+                                        id="contact.address"></textarea></label>
+                                <label>Horarios: <textarea name="contact.schedule"
+                                        id="contact.schedule"></textarea></label>
+                                <label>Sobre Envíos: <textarea name="contact.envios"
+                                        id="contact.envios"></textarea></label>
+                            </div>
+
+                            <div class="form-section">
+                                <h2>Extras</h2>
+                                <label>Políticas: <textarea name="extras.policies"
+                                        id="extras.policies"></textarea></label>
+                                <label>Lives Info: <input type="text" name="extras.lives" id="extras.lives"></label>
+                            </div>
+
+                            <div class="form-section">
+                                <h2>Imágenes Clave</h2>
+                                <label>Logo:
+                                    <input type="file" class="global-img-input" data-target="images.logo">
+                                    <input type="hidden" name="images.logo" id="images.logo">
+                                    <small class="preview-text" id="preview-images.logo"></small>
+                                </label>
+                                <div class="form-section">
+                                    <h2>Historia</h2>
+                                    <label>Título: <input type="text" name="historia.title" id="historia.title"></label>
+                                    <label>Texto: <textarea name="historia.text" id="historia.text"
+                                            rows="5"></textarea></label>
+
+                                    <label>Imagen Inicios:
+                                        <input type="file" class="global-img-input"
+                                            data-target="historia.imageBeginnings">
+                                        <input type="hidden" name="historia.imageBeginnings"
+                                            id="historia.imageBeginnings">
+                                        <small class="preview-text" id="preview-historia.imageBeginnings"></small>
+                                    </label>
+
+                                    <label>Imagen Actualidad:
+                                        <input type="file" class="global-img-input" data-target="historia.imageNow">
+                                        <input type="hidden" name="historia.imageNow" id="historia.imageNow">
+                                        <small class="preview-text" id="preview-historia.imageNow"></small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-save sticky-save">GUARDAR CAMBIOS</button>
+                </form>
+            </section>
+
+            <!-- Products Tab -->
+            <section id="products" class="tab-content">
+                <div class="header-actions">
+                    <h1>Productos</h1>
+                    <button id="addProductBtn" class="btn-primary">+ Nuevo Producto</button>
+                </div>
+                <div class="products-grid" id="productsList"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle">Producto</h2>
+            <form id="productForm">
+                <input type="hidden" name="id" id="prodId">
+
+                <label>Imagen: <input type="file" name="imageFile" id="prodImageInput"></label>
+                <input type="hidden" name="image" id="prodImageUrl">
+                <div id="imagePreview" style="margin-bottom:1rem;"></div>
+
+                <label>Título: <input type="text" name="title" id="prodTitle" required></label>
+                <label>Categoría:
+                    <select name="category" id="prodCategory">
+                        <option value="look">Look / Moodboard</option>
+                        <option value="accessory">Accesorio</option>
+                    </select>
+                </label>
+                <label>Precio: <input type="number" name="price" id="prodPrice" required></label>
+                <label>Tags: <input type="text" name="tags" id="prodTags" placeholder="Separados por coma"></label>
+
+                <button type="submit" class="btn-save">Guardar Producto</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
